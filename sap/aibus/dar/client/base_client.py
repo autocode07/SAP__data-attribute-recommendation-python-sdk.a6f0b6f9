@@ -48,9 +48,8 @@ class BaseClient(LoggerMixin):
         return cls(dar_url, source)
 
     @classmethod
-    def construct_from_service_key(
-        cls: Type[DARClient], service_key: dict
-    ) -> DARClient:
+    def construct_from_service_key(cls: Type[DARClient], service_key: dict
+        ) ->DARClient:
         """
         Constructs a DARClient from a service key.
 
@@ -60,12 +59,13 @@ class BaseClient(LoggerMixin):
         :param service_key: DAR service key
         :return: the client instance
         """
-        return cls.construct_from_credentials(
-            service_key["url"],
-            service_key["uaa"]["clientid"],
-            service_key["uaa"]["clientsecret"],
-            service_key["uaa"]["url"],
-        )
+        dar_url = service_key["url"]
+        clientid = service_key["clientid"]
+        clientsecret = service_key["clientsecret"]
+        uaa_url = service_key["uaa_url"]
+    
+        source = OnlineCredentialsSource(uaa_url, clientid, clientsecret)
+        return cls(dar_url, source)
 
     @classmethod
     def construct_from_jwt(cls: Type[DARClient], dar_url: str, token: str) -> DARClient:
